@@ -12,6 +12,13 @@ public partial class GundamViewModel(Func<Gundam?> showDialog) : ObservableObjec
         new("자쿠 II", "MS-06", "지온군")
     ];
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedImagePath))]
+    private Gundam? _selectedMS;
+
+    public string? SelectedImagePath =>
+        SelectedMS is null ? null : $"Images/{SelectedMS.Model}.jpg";
+
     [RelayCommand]
     private void Add() {
         if (showDialog() is { } item) Gundams.Add(item);
